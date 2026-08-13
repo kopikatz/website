@@ -1,0 +1,115 @@
+
+Vocab:
+Root directory - The folder containing index.html, /styles/, and /pages/.
+IDE - Text editor used for programming. Common examples are VSCode and Sublime Text.
+
+Contents:
+
+0) How to preview site
+1) How to update site with a new work
+    1.1) Creating new .html file
+    1.2) Creating new entry block on works page
+    1.3) Updating content to match new work
+    1.4) Updating chapters
+2) How to change styling
+    2.1) Background Image
+    2.2) Color Scheme
+    2.3) Text Styling
+
+0) How to preview site before pushing to github
+    0.1) Open index.html and refresh after making changes.
+
+1) How to update site with a new work
+    1.1) Creating new .html file
+        1.1.1) Navigate to the root directory and open the pages folder(~/pages/).
+        1.1.2) Copy an existing .html file that has been used for a work before.
+        1.1.3) Paste it in the same directory (~/pages/).
+        1.1.4) Rename the new .html file to the title of the new work (title.html).
+
+    1.2) Creating new entry block on works page
+        1.2.1) Navigate to the root directory and open the pages folder (~/pages/).
+        1.2.2) Open the works.html file in a text editor or IDE
+        1.2.3) CTRL+F to search for "EDIT". The first result should bring you directly to this line:
+                <div class="middleContent">
+                  <!-- EDIT INSERT NEW ENTRIES HERE -->
+        1.2.4) Copy the entire section surrounded by <div> tags directly below, example (you can also copy this):
+
+                <!-- EDIT LOCATION -->
+                <div class="entry" onclick="location.href='jabberwocky.html'">
+                  <!-- EDIT TITLE -->
+                  <h2>Jabberwocky</h2>
+                  <!-- EDIT PREVIEW -->
+                  <p>’Twas brillig, and the slithy toves...</p>
+                </div>
+
+                This entire section needs to be copied.
+        1.2.5) Paste the text above or below the entry you copied. It will display on the page in the same order you paste it; 
+               pasing it above will display above the one you copied, pasting it below will display below.
+        1.2.6) Try to make the formatting look the same as the other entries for neatness. It won't break anything if it's not formatted the same,
+               but it's good practice to keep it uniform.
+        1.2.7) In your pasted section, below the comments containing the word EDIT are areas that need to be updated.
+            1.2.7.1) LOCATION needs to match exactly to the name of the .html file created in 1.1.
+            1.2.7.2) TITLE needs to match the title you want displayed.
+            1.2.7.3) PREVIEW needs to match some sort of preview or flavor text you want below the title.
+                     It can be blank, just include no text between the <p> tags.
+    
+    1.3) Updating content to match new work
+        1.3.1) Navigate to the root directory and open the pages folder (~/pages/).
+        1.3.2) Find the title of the work you want to update, and open it in a text editor or IDE.
+        1.3.3) CTRL+F to search for "EDIT". The first result should bring you directly to this line:
+                <!-- EDIT TAB TITLE -->
+                  <title>Jabberwocky</title>
+        1.3.4) This is the tab name at the top of the screen. Change this to the title of the work.
+        1.3.5) Hit next on the CTRL+F search prompt, it should bring you to this line:
+                <!-- EDIT INSERT TITLE HERE -->
+                  <h1>Jabberwocky</h1>
+        1.3.6) This is the title displayed at the top of the screen above the text. Change this to the title of the work.
+        1.3.7) Hit next on the CTRL+F search prompt, it should bring you to this line:
+                 <div class="middleContent">
+                  <!-- EDIT INSERT CONTENT HERE -->
+                  <p>...</p>
+        1.3.8) This is the content of the work. You can paste your work here.
+                Anything surrounded in <i>tags</i> will be italic
+                Anything surrounded in <b>tags</b> will be bold
+                Anything surrounded in <u>tags</u> will be underlined
+
+    1.4) Updating chapters
+        1.4.1) Navigate to the root directory and open the pages folder (~/pages/).
+        1.4.2) Find the title of the work you want to update, and open it in a text editor or IDE.
+        1.4.3) CTRL+F to search for "CHAPTER", you should come to something like this:
+                <div class="dropdownContent">
+                  <!-- ADD/REMOVE CHAPTERS HERE -->
+                  <a href="#chapter1">Chapter 1</a>
+        1.4.4) Every <a> tag needs to link to a chapter in your text. In the next steps you will add a chapter to the text itself.
+               The href="#chapter1" needs to link with what you put as the id in 1.4.6.
+               If <b id="meow69420">, then <a href="#meow69420">
+               The text between the <a> tags will be displayed on screen after hovering over "Chapter Select"
+        1.4.5) Hit next on the CTRL+F search prompt, you should come to something like this:
+                 <!-- CHAPTER -->
+                   <br /><br /><b id="chapter1">Chapter 1: meowmeowmeow</b><br /><br />
+        1.4.6) Change the id to chapter#. It's important to make this id simple and unnamed, just chapter#.
+               Then between the <b> tags add the name of the chapter. This is what will be displayed on the page in the text.
+        1.4.7) Double check 1.4.3 to ensure the chapters added in 1.4.6 align with the navbar's chapter list.
+
+
+2) How to change styling
+    2.1) Background Image
+        2.1.1) Navigate to the root directory and open the content folder (~/content/).
+        2.1.2) Replace the wallpaper.jpg file.
+            2.1.2.1) If the file extension is different (.png, .jpeg, anything that is not exactly ".jpg"), either:
+                     - Rename the file extension to .jpg or
+                     - Update ~/styles/index.css, in the html{} section, rename "wallpaper.jpg" to the exact name of the new file.
+    2.2) Color scheme
+        2.2.1) Navigate to the root directory and open the styles folder (~/styles)
+        2.2.2) Open index.css in an IDE or text editor
+        2.2.3) At the very top in the :root{} section, I defined the colors as variables. You can change these to any hex values.
+            2.2.3.1) Color1 and Color2 are used in the dimming gradient on individual works pages (jabberwocky.html). Ensure the RGB values match up to the hex value you change.
+        2.2.4) You can change individual colors of elements in index.css or works.css by using CTRL+F to search for "color#" and changing the # to a different number.
+               You can also directly put colors here ("#FFFFFF" for white instead of "var(--color6)") but it will be less uniform.
+
+    2.3) Text styling
+        2.3.1) For bold text, wrap the content in <b>content</b> tags.
+        2.3.2) For italic text, wrap the content in <i>content</i> tags.
+        2.3.4) To split a paragraph, enter <br /> to enter a line break. This is the equivalent of pressing return to go down one single line. 
+               You can use multiple to go down multiple lines: <br /><br />
+
